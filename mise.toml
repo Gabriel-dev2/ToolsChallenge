@@ -1,0 +1,15 @@
+[tools]
+java = "25"
+maven = "3.9"
+
+[tasks.build]
+description = "Compila e empacota o projeto"
+run = "mvn clean package"
+
+[tasks.test]
+description = "Executa os testes"
+run = "mvn test"
+
+[tasks.run]
+description = "Executa a aplicação"
+run = "mvn spring-boot:run"
