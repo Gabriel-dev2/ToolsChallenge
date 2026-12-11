@@ -544,7 +544,13 @@ toolschallenge/
     │       ├── application-dev.yaml
     │       └── db/migration/              # Migrations Flyway
     └── test/
-        └── java/com/example/toolschallenge/ # Testes automatizados
+        └── java/com/example/toolschallenge/ 
+            ├── integration # Testes automatizados
+            └── unit/
+                ├── application/
+                ├── domain/
+                ├── infrastructure/
+                └── web/ 
 ```
 
 ## 13. Observações sobre o escopo
