@@ -559,3 +559,39 @@ toolschallenge/
 - O Kafka é utilizado para demonstrar publicação e consumo assíncronos.
 - O consumidor atual registra eventos para auditoria/conciliação e realiza deduplicação; não efetua liquidação financeira.
 - O H2 em memória é adequado para desenvolvimento e demonstração local. Os dados não são persistidos após o encerramento da JVM.
+
+## Execução local com Docker
+
+A API e o Kafka podem ser iniciados juntos pelo Docker Compose. A aplicação usa o perfil `dev` e o banco H2 em memória; não é necessário instalar Java ou Maven na máquina. É necessário ter Docker com o plugin Compose instalado.
+
+```bash
+docker compose up --build
+```
+
+O primeiro build baixa as imagens e dependências Maven, então pode demorar mais. Nas próximas execuções, o cache do Docker tende a acelerar o processo. A API fica disponível em `http://localhost:8080` e o Kafka em `localhost:9092` para clientes executados diretamente na máquina. Dentro da rede Docker, a API acessa o Kafka pelo endereço `kafka:29092`.
+
+Para executar em segundo plano:
+
+```bash
+docker compose up --build -d
+```
+
+Para acompanhar os logs da aplicação e do Kafka:
+
+```bash
+docker compose logs -f app kafka
+```
+
+Para encerrar os serviços:
+
+```bash
+docker compose down
+```
+
+Para encerrar e também remover os dados persistidos do Kafka:
+
+```bash
+docker compose down -v
+```
+
+O Dockerfile executa `./mvnw package` durante a construção da imagem, incluindo os testes Maven configurados na fase `test`. A verificação de cobertura do JaCoCo vinculada à fase `verify` pode ser executada separadamente com `./mvnw clean verify`.
